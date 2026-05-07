@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — install lean-ai-for-python-data rules into the current project.
+# install.sh — install lean-ai-for-python-de rules into the current project.
 #
 # Usage:
 #   install.sh <tool> [<tool>...]
@@ -9,14 +9,14 @@
 # Tools: cursor, claude-code, agents-md, copilot, windsurf, cline
 #
 # Environment overrides:
-#   LEAN_AI_REPO  owner/repo to fetch from (default: shubh1205/lean-ai-for-python-data)
+#   LEAN_AI_REPO  owner/repo to fetch from (default: shubh1205/lean-ai-for-python-de)
 #   LEAN_AI_REF   branch or tag           (default: main)
 #
 # After install, the script prints the .gitignore lines to add to your project.
 
 set -euo pipefail
 
-REPO="${LEAN_AI_REPO:-shubh1205/lean-ai-for-python-data}"
+REPO="${LEAN_AI_REPO:-shubh1205/lean-ai-for-python-de}"
 REF="${LEAN_AI_REF:-main}"
 TOOLS=()
 
@@ -127,5 +127,5 @@ done
 echo
 echo "Done. Add these lines to your project's .gitignore:"
 echo
-echo "# lean-ai-for-python-data — installed locally per developer; do not commit"
+echo "# lean-ai-for-python-de — installed locally per developer; do not commit"
 printf '%s\n' "${GITIGNORE[@]}"

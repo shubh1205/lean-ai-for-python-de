@@ -1,6 +1,6 @@
 # Install
 
-`lean-ai-for-python-data` is a directory of plain files. The installer is a small shell script that fetches them from a tagged GitHub release; for air-gapped or fully manual installs, the per-tool sections below show the equivalent `cp` commands.
+`lean-ai-for-python-de` is a directory of plain files. The installer is a small shell script that fetches them from a tagged GitHub release; for air-gapped or fully manual installs, the per-tool sections below show the equivalent `cp` commands.
 
 You can install for multiple tools in the same project — they don't conflict.
 
@@ -10,23 +10,23 @@ From the root of your project:
 
 ```bash
 # Single tool
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh | bash -s -- claude-code
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh | bash -s -- claude-code
 
 # Multiple tools at once
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh | bash -s -- cursor copilot
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh | bash -s -- cursor copilot
 
 # Pin to a tag for reproducible installs (recommended for shared scripts/CI)
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/v1/install.sh | bash -s -- --ref=v1 claude-code
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/v1/install.sh | bash -s -- --ref=v1 claude-code
 
 # List supported tools
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh | bash -s -- --list
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh | bash -s -- --list
 ```
 
 Tools accepted: `cursor`, `claude-code`, `agents-md`, `copilot`, `windsurf`, `cline`.
 
 The script:
 
-- downloads a tarball of `lean-ai-for-python-data` at the given ref (defaults to `main`),
+- downloads a tarball of `lean-ai-for-python-de` at the given ref (defaults to `main`),
 - copies only the files for the requested tool(s) into the right paths in your project,
 - appends to existing single-file rules (`CLAUDE.md`, `AGENTS.md`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`) instead of overwriting,
 - prints the `.gitignore` lines you need to add when it finishes.
@@ -34,7 +34,7 @@ The script:
 If you'd rather not pipe `curl` to `bash`, fetch the script first and inspect it:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh
+curl -fsSLO https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh
 less install.sh
 bash install.sh claude-code
 ```
@@ -44,7 +44,7 @@ bash install.sh claude-code
 If your environment can't reach GitHub at install time, clone the repo somewhere local once and use the per-tool `cp` snippets in the sections below:
 
 ```bash
-git clone https://github.com/shubh1205/lean-ai-for-python-data.git ~/code/lean-ai-for-python-data
+git clone https://github.com/shubh1205/lean-ai-for-python-de.git ~/code/lean-ai-for-python-de
 ```
 
 Jump to your tool:
@@ -61,13 +61,13 @@ Jump to your tool:
 
 ## Add the imported files to `.gitignore`
 
-The files installed by the snippets below are **not your project's code** — they're a local copy of `lean-ai-for-python-data`, and this repo is the source of truth. Treat them like editor configuration: each developer installs them in their own checkout, and they should not be committed to the project repo.
+The files installed by the snippets below are **not your project's code** — they're a local copy of `lean-ai-for-python-de`, and this repo is the source of truth. Treat them like editor configuration: each developer installs them in their own checkout, and they should not be committed to the project repo.
 
 Add the relevant entries to your project's `.gitignore` for the tool(s) you installed:
 
 ```gitignore
-# lean-ai-for-python-data — installed locally per developer; source of truth lives at
-# https://github.com/shubh1205/lean-ai-for-python-data. Do not commit.
+# lean-ai-for-python-de — installed locally per developer; source of truth lives at
+# https://github.com/shubh1205/lean-ai-for-python-de. Do not commit.
 
 # Cursor
 .cursor/rules/
@@ -103,7 +103,7 @@ The rule files use specific names (`prime-directives.mdc`, `python-style.mdc`, `
 
 ```bash
 mkdir -p .cursor/rules
-cp -R ~/code/lean-ai-for-python-data/cursor/rules/. .cursor/rules/
+cp -R ~/code/lean-ai-for-python-de/cursor/rules/. .cursor/rules/
 ```
 
 **Verify:** open the project in Cursor, start a chat, and ask:
@@ -125,14 +125,14 @@ If `CLAUDE.md` already exists in your project, the snippet below appends to it r
 ```bash
 if [ -f ./CLAUDE.md ]; then
   printf '\n\n---\n\n' >> ./CLAUDE.md
-  cat ~/code/lean-ai-for-python-data/claude-code/CLAUDE.md >> ./CLAUDE.md
+  cat ~/code/lean-ai-for-python-de/claude-code/CLAUDE.md >> ./CLAUDE.md
   echo "Appended to existing CLAUDE.md"
 else
-  cp ~/code/lean-ai-for-python-data/claude-code/CLAUDE.md ./CLAUDE.md
+  cp ~/code/lean-ai-for-python-de/claude-code/CLAUDE.md ./CLAUDE.md
   echo "Created CLAUDE.md"
 fi
 mkdir -p .claude/commands
-cp ~/code/lean-ai-for-python-data/claude-code/commands/*.md .claude/commands/
+cp ~/code/lean-ai-for-python-de/claude-code/commands/*.md .claude/commands/
 ```
 
 **Verify:** run `claude` in the project directory and try:
@@ -160,10 +160,10 @@ If `AGENTS.md` already exists in your project, the snippet below appends to it r
 ```bash
 if [ -f ./AGENTS.md ]; then
   printf '\n\n---\n\n' >> ./AGENTS.md
-  cat ~/code/lean-ai-for-python-data/agents-md/AGENTS.md >> ./AGENTS.md
+  cat ~/code/lean-ai-for-python-de/agents-md/AGENTS.md >> ./AGENTS.md
   echo "Appended to existing AGENTS.md"
 else
-  cp ~/code/lean-ai-for-python-data/agents-md/AGENTS.md ./AGENTS.md
+  cp ~/code/lean-ai-for-python-de/agents-md/AGENTS.md ./AGENTS.md
   echo "Created AGENTS.md"
 fi
 ```
@@ -200,14 +200,14 @@ If `.github/copilot-instructions.md` already exists, the snippet appends to it. 
 mkdir -p .github/instructions .github/prompts
 if [ -f .github/copilot-instructions.md ]; then
   printf '\n\n---\n\n' >> .github/copilot-instructions.md
-  cat ~/code/lean-ai-for-python-data/copilot/copilot-instructions.md >> .github/copilot-instructions.md
+  cat ~/code/lean-ai-for-python-de/copilot/copilot-instructions.md >> .github/copilot-instructions.md
   echo "Appended to existing copilot-instructions.md"
 else
-  cp ~/code/lean-ai-for-python-data/copilot/copilot-instructions.md .github/copilot-instructions.md
+  cp ~/code/lean-ai-for-python-de/copilot/copilot-instructions.md .github/copilot-instructions.md
   echo "Created copilot-instructions.md"
 fi
-cp ~/code/lean-ai-for-python-data/copilot/instructions/*.instructions.md .github/instructions/
-cp ~/code/lean-ai-for-python-data/copilot/prompts/*.prompt.md .github/prompts/
+cp ~/code/lean-ai-for-python-de/copilot/instructions/*.instructions.md .github/instructions/
+cp ~/code/lean-ai-for-python-de/copilot/prompts/*.prompt.md .github/prompts/
 ```
 
 **Verify:**
@@ -228,10 +228,10 @@ If `.windsurfrules` already exists in your project, the snippet below appends to
 ```bash
 if [ -f ./.windsurfrules ]; then
   printf '\n\n---\n\n' >> ./.windsurfrules
-  cat ~/code/lean-ai-for-python-data/windsurf/.windsurfrules >> ./.windsurfrules
+  cat ~/code/lean-ai-for-python-de/windsurf/.windsurfrules >> ./.windsurfrules
   echo "Appended to existing .windsurfrules"
 else
-  cp ~/code/lean-ai-for-python-data/windsurf/.windsurfrules ./.windsurfrules
+  cp ~/code/lean-ai-for-python-de/windsurf/.windsurfrules ./.windsurfrules
   echo "Created .windsurfrules"
 fi
 ```
@@ -249,10 +249,10 @@ If `.clinerules` already exists in your project, the snippet below appends to it
 ```bash
 if [ -f ./.clinerules ]; then
   printf '\n\n---\n\n' >> ./.clinerules
-  cat ~/code/lean-ai-for-python-data/cline/.clinerules >> ./.clinerules
+  cat ~/code/lean-ai-for-python-de/cline/.clinerules >> ./.clinerules
   echo "Appended to existing .clinerules"
 else
-  cp ~/code/lean-ai-for-python-data/cline/.clinerules ./.clinerules
+  cp ~/code/lean-ai-for-python-de/cline/.clinerules ./.clinerules
   echo "Created .clinerules"
 fi
 ```
@@ -278,12 +278,12 @@ If your AI tool isn't listed:
 The rules will evolve. To pull updates, re-run the installer (or your manual `cp` snippet) for the same tool:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh | bash -s -- claude-code
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh | bash -s -- claude-code
 ```
 
 Pin a specific version with `--ref=v1` (or `LEAN_AI_REF=v1`) so a CI/setup script reproduces the same files every time.
 
-For single-file tools where you appended content (`CLAUDE.md`, `AGENTS.md`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`), re-running will append again. To avoid duplicates, remove the previous lean-ai-for-python-data block first — the section starts at the `---` separator the installer wrote — then re-run. For directory-based tools (Cursor, Claude Code commands, Copilot prompts/instructions), re-running cleanly overwrites the files.
+For single-file tools where you appended content (`CLAUDE.md`, `AGENTS.md`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`), re-running will append again. To avoid duplicates, remove the previous lean-ai-for-python-de block first — the section starts at the `---` separator the installer wrote — then re-run. For directory-based tools (Cursor, Claude Code commands, Copilot prompts/instructions), re-running cleanly overwrites the files.
 
 If you've added project-specific rules, keep them in *separate* files (e.g., `06-our-conventions.mdc`) so updates don't overwrite them.
 
@@ -326,7 +326,7 @@ This keeps personal preferences out of the project repo while still letting them
 
 ## Uninstall
 
-For tools where the install **created** the file, delete it entirely. For tools where the install **appended** to an existing file, remove the lean-ai-for-python-data block (everything from the `---` separator to the end of the file, or between separators if you have content below it).
+For tools where the install **created** the file, delete it entirely. For tools where the install **appended** to an existing file, remove the lean-ai-for-python-de block (everything from the `---` separator to the end of the file, or between separators if you have content below it).
 
 ```bash
 # Cursor — always a fresh copy, safe to delete

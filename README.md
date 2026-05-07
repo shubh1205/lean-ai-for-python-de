@@ -1,8 +1,8 @@
-# lean-ai-for-python-data
+# lean-ai-for-python-de
 
 > A small, opinionated rule set for using AI coding assistants on Python data engineering and analytics projects — without the overengineered output.
 
-`lean-ai-for-python-data` is a drop-in pack of rules and prompts that steers AI coding assistants toward the smallest change that solves the problem, on Python data projects that mix **pandas** (small / in-memory data) and **PySpark** (big / distributed data). It supports the major AI coding tools out of the box: Cursor, Claude Code, GitHub Copilot, OpenAI Codex, OpenCode, Google Antigravity, Aider, Cline, and Windsurf.
+`lean-ai-for-python-de` is a drop-in pack of rules and prompts that steers AI coding assistants toward the smallest change that solves the problem, on Python data projects that mix **pandas** (small / in-memory data) and **PySpark** (big / distributed data). It supports the major AI coding tools out of the box: Cursor, Claude Code, GitHub Copilot, OpenAI Codex, OpenCode, Google Antigravity, Aider, Cline, and Windsurf.
 
 It's a sibling pack to [`lean-ai-for-go`](https://github.com/shubh1205/lean-ai-for-go) — same philosophy, retargeted at Python data work.
 
@@ -24,7 +24,7 @@ The rules are short. The prompts are short. The list of slash commands is short.
 ## What's in the box
 
 ```text
-lean-ai-for-python-data/
+lean-ai-for-python-de/
 ├── templates/                Source of truth — edit these to change rules
 │   ├── prime-directives.md        Anti-overengineering rules (condensed)
 │   ├── python-style.md            Python idioms enforced
@@ -68,24 +68,24 @@ lean-ai-for-python-data/
 From the root of your Python data project, run:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh | bash -s -- claude-code
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh | bash -s -- claude-code
 ```
 
 Replace `claude-code` with one or more of: `cursor`, `claude-code`, `agents-md`, `copilot`, `windsurf`, `cline`. You can install several tools in one go:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/main/install.sh | bash -s -- cursor copilot
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/main/install.sh | bash -s -- cursor copilot
 ```
 
 Pin to a tag for reproducible installs:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-data/v1/install.sh | bash -s -- --ref=v1 claude-code
+curl -sSL https://raw.githubusercontent.com/shubh1205/lean-ai-for-python-de/v1/install.sh | bash -s -- --ref=v1 claude-code
 ```
 
 The installer prints the `.gitignore` lines to add when it finishes — see the note below on why.
 
-> **Add the installed files to your project's `.gitignore`.** The installed files are a local mirror of `lean-ai-for-python-data`, not your project's code — this repo is the source of truth, and each developer installs them in their own checkout. See [INSTALL.md → Add the imported files to `.gitignore`](INSTALL.md#add-the-imported-files-to-gitignore) for the exact entries per tool.
+> **Add the installed files to your project's `.gitignore`.** The installed files are a local mirror of `lean-ai-for-python-de`, not your project's code — this repo is the source of truth, and each developer installs them in their own checkout. See [INSTALL.md → Add the imported files to `.gitignore`](INSTALL.md#add-the-imported-files-to-gitignore) for the exact entries per tool.
 
 For air-gapped installs, manual `cp` snippets, version pinning, verification steps, and per-developer overrides, see [`INSTALL.md`](INSTALL.md).
 
